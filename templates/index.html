@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Quote
+{% endblock %}
+
+{% block main %}
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Stock</th>
+                <th>Symbol</th>
+                <th>Amount</th>
+                <th>Buying price</th>
+                <th>Current Price</th>
+                <th>Value</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {%for stock in portfolio %}
+                <tr>
+                    <td> {{ stock.name }} </td>
+                    <td> {{ stock.symbol }} </td>
+                    <td> {{ stock.total_shares }} </td>
+                    <td> ${{ stock.purchase_price | round(2)}}</td>
+                    <td> ${{ stock.current_price | round(2) }} </td>
+                    <td> ${{ (stock.current_price * stock.total_shares) | round(2) }} </td>
+                    <td> ${{ ((stock.current_price - stock.purchase_price) * stock.total_shares) | round(2) }}</td>
+                </tr>
+            {%endfor%}
+        </tbody>
+    </table>
+
+{% endblock %}
